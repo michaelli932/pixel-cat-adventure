@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pixel Cat Adventure</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+    margin: 0;
+    background: #a8e4ff;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+header {
+    background: #ffb347;
+    padding: 14px;
+    font-size: 26px;
+    font-weight: bold;
+}
+canvas {
+    background: #a8e4ff;
+    border-bottom: 10px solid #7ec850;
+    margin-top: 10px;
+}
+</style>
+</head>
+<body>
+<header>Pixel Cat Adventure</header>
+<canvas id="game" width="700" height="300"></canvas>
+
+<script>
+const c = document.getElementById("game");
+const ctx = c.getContext("2d");
+
+let catX = 50;
+let catY = 230;
+let dy = 0;
+let jump = false;
+let obsX = 700;
+
+function drawCat() {
+    ctx.fillStyle = "#ffddb7";
+    ctx.fillRect(catX, catY - 30, 30, 30);
+}
+
+function drawObstacle() {
+    ctx.fillStyle = "#4caf50";
+    ctx.fillRect(obsX, 200, 20, 40);
+}
+
+function loop() {
+    ctx.clearRect(0,0,700,300);
+    drawCat();
+    drawObstacle();
+
+    obsX -= 5;
+    if (obsX < -20) obsX = 700;
+
+    if(jump){
+        catY += dy;
+        dy += 1;
+        if(catY >= 230){
+            catY = 230;
+            jump = false;
+        }
+    }
+
+    requestAnimationFrame(loop);
+}
+loop();
+
+function jumpCat(){
+    if(!jump){
+        jump = true;
+        dy = -14;
+    }
+}
+
+document.addEventListener("keydown", jumpCat);
+document.addEventListener("touchstart", jumpCat);
+</script>
+</body>
+</html>
