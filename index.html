@@ -37,10 +37,13 @@ let dy = 0;
 let jump = false;
 let obsX = 700;
 
+let catImg = new Image();
+catImg.src = "cat.png";
+
 function drawCat() {
-    ctx.fillStyle = "#ffddb7";
-    ctx.fillRect(catX, catY - 30, 30, 30);
+    ctx.drawImage(catImg, catX, catY - 40, 40, 40);
 }
+
 
 function drawObstacle() {
     ctx.fillStyle = "#4caf50";
